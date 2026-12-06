@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # ─── Stage 2: runner (nginx) ───────────────────────────────────────────────
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.30-alpine AS runner
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist/flui-demo/browser /usr/share/nginx/html
